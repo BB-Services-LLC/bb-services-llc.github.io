@@ -34,7 +34,7 @@ async function mountSchedule(){
 }
 async function mountPayments(){
  const s=document.getElementById("payments"),p=s&&s.querySelector(".panel");if(!p)return;
- p.innerHTML='<div class="bb-module-head"><div><h2>Invoices & payments</h2><p>Create invoices for one or more jobs belonging to the same customer, record payments, and verify money received.</p></div><div class="bb-actions"><button class="bb-primary" id="bbAddInvoice">+ Create invoice</button><button class="bb-primary" id="bbAddPayment">+ Record payment</button></div></div><div class="bb-status" id="bbPayStatus">Loading…</div><h3>Invoices</h3><div class="bb-table-wrap"><table class="bb-table"><thead><tr><th>Invoice</th><th>Customer</th><th>Jobs</th><th>Status</th><th>Total</th><th>Paid</th><th>Balance</th></tr></thead><tbody id="bbInvoices"></tbody></table></div><h3 style="margin-top:22px">Payments</h3><div class="bb-table-wrap"><table class="bb-table"><thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>Status</th><th>Reference</th><th>Action</th></tr></thead><tbody id="bbPayments"></tbody></table></div><div id="bbPayHost"></div>';
+ p.innerHTML='<div class="bb-module-head"><div><h2>Invoices & payments</h2><p>Create invoices for one or more jobs belonging to the same customer, record payments, and verify money received.</p></div><div class="bb-actions"><button class="bb-primary" id="bbAddPayment">+ Record payment</button></div></div><div class="bb-status" id="bbPayStatus">Loading…</div><h3>Invoices</h3><div class="bb-table-wrap"><table class="bb-table"><thead><tr><th>Invoice</th><th>Customer</th><th>Jobs</th><th>Status</th><th>Total</th><th>Paid</th><th>Balance</th></tr></thead><tbody id="bbInvoices"></tbody></table></div><h3 style="margin-top:22px">Payments</h3><div class="bb-table-wrap"><table class="bb-table"><thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>Status</th><th>Reference</th><th>Action</th></tr></thead><tbody id="bbPayments"></tbody></table></div><div id="bbPayHost"></div>';
  const host=document.getElementById("bbPayHost"),status=document.getElementById("bbPayStatus");let invoices=[],payments=[],jobs=[],customers=[],invoiceJobs=[];
  async function load(){
   const [ir,pr,jr,cr,ijr]=await Promise.all([db.from("invoices").select("*").order("created_at",{ascending:false}),db.from("payments").select("*").order("received_at",{ascending:false}),db.from("jobs").select("id,title,job_number,customer_id,service_type,final_amount,quoted_amount"),db.from("customers").select("id,first_name,last_name,email,phone").order("last_name"),db.from("invoice_jobs").select("invoice_id,job_id,description,line_amount,sort_order").order("sort_order")]);
@@ -50,55 +50,6 @@ async function mountPayments(){
   document.getElementById("bbPayments").innerHTML=payments.map(x=>'<tr><td>'+new Date(x.received_at).toLocaleDateString()+'</td><td>'+money2(x.amount)+'</td><td>'+esc2(x.payment_method)+'</td><td>'+pill2(x.status)+'</td><td>'+esc2(x.reference_number||"—")+'</td><td>'+(x.status==="submitted"?'<button class="bb-small" data-v="'+x.id+'">Verify</button> <button class="bb-small" data-r="'+x.id+'">Reject</button>':"—")+'</td></tr>').join("")||'<tr><td colspan="6">No payments yet.</td></tr>';
   document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>verify(b.dataset.v));document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>reject(b.dataset.r));
  }
- document.getElementById("bbAddInvoice").onclick=()=>{
-  const custOpts=customers.map(c=>'<option value="'+esc2(c.id)+'">'+esc2(c.first_name+" "+c.last_name)+(c.email?" · "+esc2(c.email):"")+'</option>').join("");
-  modal(host,"Create invoice",'<form id="bbInvoiceForm"><div class="bb-form-grid"><label class="bb-field"><span>Customer *</span><select name="customer_id" required><option value="">Choose customer…</option>'+custOpts+'</select></label><label class="bb-field"><span>Invoice number</span><input name="invoice_number" placeholder="Auto-generated if blank"></label><div class="bb-field" style="grid-column:1/-1"><span>Select one or more jobs for this customer *</span><div id="bbInvoiceJobChoices" class="bb-invoice-job-choices">Choose a customer first.</div></div><label class="bb-field"><span>Subtotal</span><input name="subtotal" type="number" min="0" step=".01" value="0" readonly></label><label class="bb-field"><span>Tax amount</span><input name="tax_amount" type="number" min="0" step=".01" value="0"></label><label class="bb-field"><span>Total amount</span><input name="total_amount" type="number" min="0" step=".01" value="0" readonly></label><label class="bb-field"><span>Payment due date</span><input name="due_at" type="date" value="'+new Date().toISOString().slice(0,10)+'"></label><label class="bb-field" style="grid-column:1/-1"><span>Notes</span><textarea name="notes"></textarea></label></div><div class="bb-modal-actions"><button type="button" class="bb-small" id="bbAddCustomerToggle">+ Add new customer</button><button class="bb-primary">Create invoice</button></div><div id="bbQuickCustomer" hidden style="border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin-top:12px"><strong>New customer</strong><div class="bb-form-grid" style="margin-top:10px"><label class="bb-field"><span>First name *</span><input name="new_first_name"></label><label class="bb-field"><span>Last name *</span><input name="new_last_name"></label><label class="bb-field"><span>Email</span><input name="new_email" type="email"></label><label class="bb-field"><span>Phone</span><input name="new_phone" type="tel"></label></div><div class="bb-modal-actions"><button type="button" class="bb-primary" id="bbSaveQuickCustomer">Save customer</button></div></div><div class="bb-form-message"></div></form>');
-  const f=document.getElementById("bbInvoiceForm"),jobHost=document.getElementById("bbInvoiceJobChoices"),msg=f.querySelector(".bb-form-message");
-  const usedJobIds=new Set(invoiceJobs.map(x=>x.job_id));
-  const chosen=()=>Array.from(f.querySelectorAll("input[name='selected_job']:checked")).map(x=>x.value);
-  function recalc(){let subtotal=0;chosen().forEach(id=>{const amount=f.querySelector('[data-line-amount="'+id+'"]');subtotal+=Number(amount?.value||0);});f.elements.subtotal.value=subtotal.toFixed(2);f.elements.total_amount.value=(subtotal+Number(f.elements.tax_amount.value||0)).toFixed(2);}
-  function renderJobs(){
-   const customerId=f.elements.customer_id.value;
-   if(!customerId){jobHost.textContent="Choose a customer first.";recalc();return;}
-   const eligible=jobs.filter(j=>j.customer_id===customerId&&!usedJobIds.has(j.id));
-   if(!eligible.length){jobHost.textContent="This customer has no unbilled jobs yet. Create a job for this customer in Schedule first.";recalc();return;}
-   jobHost.innerHTML=eligible.map(j=>{
-    const defaultAmount=j.final_amount!=null?Number(j.final_amount):(j.quoted_amount!=null?Number(j.quoted_amount):0);
-    return '<div class="bb-invoice-job-row"><label><input type="checkbox" name="selected_job" value="'+esc2(j.id)+'"> <strong>'+esc2(j.job_number||j.title)+'</strong> · '+esc2(String(j.service_type||"").replace(/_/g," "))+'</label><label class="bb-invoice-line-amount">Amount $<input type="number" min="0" step=".01" data-line-amount="'+esc2(j.id)+'" value="'+defaultAmount.toFixed(2)+'" disabled></label><div class="bb-invoice-job-description">'+esc2(j.title)+(j.description?" — "+esc2(j.description):"")+'</div></div>';
-   }).join("");
-   jobHost.querySelectorAll("input[name='selected_job']").forEach(cb=>cb.onchange=()=>{jobHost.querySelector('[data-line-amount="'+cb.value+'"]').disabled=!cb.checked;recalc();});
-   jobHost.querySelectorAll("[data-line-amount]").forEach(inp=>inp.oninput=recalc);
-   recalc();
-  }
-  f.elements.customer_id.onchange=renderJobs;
-  f.elements.tax_amount.oninput=recalc;
-  document.getElementById("bbAddCustomerToggle").onclick=()=>{const box=document.getElementById("bbQuickCustomer");box.hidden=!box.hidden;};
-  document.getElementById("bbSaveQuickCustomer").onclick=async()=>{
-   const btn=document.getElementById("bbSaveQuickCustomer");btn.disabled=true;msg.textContent="";
-   const first=f.elements.new_first_name.value.trim(),last=f.elements.new_last_name.value.trim();
-   if(!first||!last){msg.textContent="Enter the customer's first and last name.";btn.disabled=false;return;}
-   const saved=await db.from("customers").insert({first_name:first,last_name:last,email:f.elements.new_email.value.trim()||null,phone:f.elements.new_phone.value.trim()||null,customer_status:"active"}).select("id,first_name,last_name,email").single();
-   if(saved.error){msg.textContent="Could not add customer: "+saved.error.message;btn.disabled=false;return;}
-   customers.push(saved.data);const opt=document.createElement("option");opt.value=saved.data.id;opt.textContent=saved.data.first_name+" "+saved.data.last_name;f.elements.customer_id.appendChild(opt);f.elements.customer_id.value=saved.data.id;document.getElementById("bbQuickCustomer").hidden=true;renderJobs();msg.textContent="Customer added. Now create or select a job for them.";btn.disabled=false;
-  };
-  f.onsubmit=async e=>{
-   e.preventDefault();const b=f.querySelector("button.bb-primary"),ids=chosen();b.disabled=true;msg.textContent="";
-   const customerId=f.elements.customer_id.value;
-   if(!customerId){msg.textContent="Choose a customer.";b.disabled=false;return;}
-   if(!ids.length){msg.textContent="Select at least one job for this customer.";b.disabled=false;return;}
-   const lines=ids.map((id,index)=>{const j=jobs.find(x=>x.id===id);return {invoice_id:null,job_id:id,description:j?.title||"Job",line_amount:Number(f.querySelector('[data-line-amount="'+id+'"]').value||0),sort_order:index};});
-   const subtotal=Number(f.elements.subtotal.value),tax=Number(f.elements.tax_amount.value||0),total=subtotal+tax;
-   if(!Number.isFinite(subtotal)||!Number.isFinite(tax)||tax<0||total<0){msg.textContent="Check the invoice amounts.";b.disabled=false;return;}
-   const invoiceNumber=f.elements.invoice_number.value.trim()||("BB-INV-"+Date.now());
-   const payload={job_id:ids[0],customer_id:customerId,invoice_number:invoiceNumber,subtotal,tax_amount:tax,total_amount:total,due_at:f.elements.due_at.value?new Date(f.elements.due_at.value+"T12:00:00").toISOString():null,notes:f.elements.notes.value.trim()||null,created_by:await getUser(),payment_terms:"Payment is due upon completion of the job. No deposit is required."};
-   const saved=await db.from("invoices").insert(payload).select("id").single();
-   if(saved.error){msg.textContent=saved.error.message;b.disabled=false;return;}
-   const linked=await db.from("invoice_jobs").insert(lines.map(x=>({...x,invoice_id:saved.data.id})));
-   if(linked.error){await db.from("invoices").delete().eq("id",saved.data.id);msg.textContent="Invoice could not be linked to its jobs, so the draft invoice was rolled back. "+linked.error.message;b.disabled=false;return;}
-   host.innerHTML="";await load();
-  };
-  renderJobs();
- };
  document.getElementById("bbAddPayment").onclick=()=>{
   const opts=invoices.filter(i=>!["paid","void"].includes(i.status)).map(i=>'<option value="'+esc2(i.id)+'">'+esc2(i.invoice_number||i.id.slice(0,8))+' · '+money2(Number(i.total_amount)-Number(i.amount_paid))+' due</option>').join("");
   modal(host,"Record customer payment",'<form id="bbPaymentForm"><div class="bb-form-grid"><label class="bb-field"><span>Invoice *</span><select name="invoice_id" required><option value="">Choose…</option>'+opts+'</select></label><label class="bb-field"><span>Amount *</span><input name="amount" type="number" min=".01" step=".01" required></label><label class="bb-field"><span>Payment method *</span><select name="payment_method" required><option value="">Choose…</option><option value="cash">Cash</option><option value="cash_app">Cash App</option><option value="venmo">Venmo</option><option value="check">Check</option><option value="bank_transfer">Bank transfer</option><option value="other">Other</option></select></label><label class="bb-field"><span>Reference</span><input name="reference_number"></label><label class="bb-field"><span>Notes</span><textarea name="notes"></textarea></label></div><div class="bb-modal-actions"><button class="bb-primary">Save payment as submitted</button></div><div class="bb-form-message"></div></form>');
