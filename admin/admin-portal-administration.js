@@ -49,7 +49,22 @@
  async function mountAccess(){
   const s=$("accessibility"),p=s&&s.querySelector(".panel");if(!p)return;
   const u=await db.auth.getUser();const profile=u.data.user?await db.from("admin_profiles").select("email,display_name,role,is_active").eq("user_id",u.data.user.id).maybeSingle():{data:null,error:null};
-  p.innerHTML='<h2>Admin access status</h2><p class="bb-status">'+(profile.error?esc(profile.error.message):profile.data?("Signed-in account: "+esc(profile.data.email)+" · Role: "+esc(profile.data.role)+" · Status: "+(profile.data.is_active?"Active":"Inactive")):"No signed-in account found.")+'</p><p>Admin access is controlled by Supabase authentication and the admin profile database. Role changes are intentionally not available from this screen.</p>';
+  if(profile.error||!profile.data||profile.data.role!=="super_admin"||profile.data.is_active!==true){
+   p.innerHTML='<h2>Admin access</h2><p class="bb-status">An active Super Admin account is required to manage partner invitations.</p>';return;
+  }
+  p.innerHTML='<h2>Partner administrator accounts</h2><p class="bb-status">Signed in as '+esc(profile.data.email)+' · Super Admin</p><p>Invite the two approved BB Services partners. Each partner receives a secure email invitation and creates their own password. You never see or set their passwords.</p><form id="bbPartnerInviteForm"><div class="bb-form-grid"><label class="bb-field"><span>Alex — email address</span><input name="alex_email" type="email" value="agaudettesr33@icloud.com" required autocomplete="off"></label><label class="bb-field"><span>Shawn — email address</span><input name="shawn_email" type="email" value="shawn12582@gmail.com" required autocomplete="off"></label><label class="bb-field"><span>Assigned role</span><input value="Super Admin" disabled></label></div><div class="bb-modal-actions"><button class="bb-primary" id="bbInviteAlex" type="button">Send Alex invitation</button><button class="bb-primary" id="bbInviteShawn" type="button">Send Shawn invitation</button></div><p class="bb-status" id="bbInviteStatus" aria-live="polite"></p></form><div class="bb-tax-notice"><strong>Security</strong><p>Only the two approved partner email addresses can be invited by this workflow. New invitations require an active Super Admin session. Never share passwords or invitation links.</p></div>';
+  const send=async(which)=>{
+   const form=$("bbPartnerInviteForm"),email=form.elements[which+"_email"].value.trim().toLowerCase(),button=$(which==="alex"?"bbInviteAlex":"bbInviteShawn"),status=$("bbInviteStatus");
+   if(!email){status.textContent="Enter the partner email address.";return;}
+   button.disabled=true;status.textContent="Sending secure invitation…";
+   const result=await db.functions.invoke("register-super-admin",{body:{email}});
+   if(result.error){status.textContent="Invitation failed: "+result.error.message;button.disabled=false;return;}
+   if(result.data?.error){status.textContent="Invitation failed: "+result.data.error;button.disabled=false;return;}
+   status.textContent="Invitation sent to "+email+". They must open the email and create their own password.";
+   button.disabled=false;
+  };
+  $("bbInviteAlex").onclick=()=>send("alex");
+  $("bbInviteShawn").onclick=()=>send("shawn");
  }
  function styles(){const s=document.createElement("style");s.textContent='.bb-fin-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:16px 0}.bb-fin-metric{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:13px}.bb-fin-metric span{display:block;color:#64748b;font-size:11px}.bb-fin-metric strong{display:block;font-size:18px;margin-top:6px}#bbPolicyForm textarea,#bbCommsForm textarea{min-height:100px}';document.head.appendChild(s);}
  async function start(){styles();await Promise.all([mountOptimization(),mountSettings(),mountPolicies(),mountCommunications(),mountSecurity(),mountAccess()]);}
