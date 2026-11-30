@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BB SERVICES | Administration Portal</title>
+<style>
+:root{--ink:#17202a;--muted:#64748b;--line:#e2e8f0;--paper:#f4f6f9;--navy:#111827;--blue:#2563eb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{height:68px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:5}
+.brand{font-weight:800;letter-spacing:1.6px}.brand small{display:block;font-size:10px;letter-spacing:1px;color:#aab6c5;margin-top:3px}
+.head-right{display:flex;align-items:center;gap:14px;font-size:12px;color:#cbd5e1}
+button{font:inherit;cursor:pointer}.logout{border:1px solid #526071;background:transparent;color:#fff;border-radius:7px;padding:8px 12px}
+.layout{display:flex;min-height:calc(100vh - 68px)}aside{width:245px;flex:0 0 245px;background:#fff;border-right:1px solid var(--line);padding:16px 12px;overflow:auto}
+.group{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#94a3b8;padding:13px 12px 7px;text-transform:uppercase}
+.nav{display:block;width:100%;border:0;text-align:left;padding:10px 12px;border-radius:8px;background:transparent;color:#334155;margin:2px 0;font-size:13px}
+.nav:hover,.nav.active{background:#eef2f7;color:#111827;font-weight:700}
+main{padding:28px;width:100%;max-width:1500px;margin:0 auto}
+.eyebrow{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:1.3px;font-weight:700}
+h1{font-size:27px;margin:6px 0 8px}.intro{color:var(--muted);font-size:13px;margin:0 0 24px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.card,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:19px;box-shadow:0 2px 8px rgba(15,23,42,.025)}
+.card .label{color:#64748b;font-size:12px;font-weight:700}.value{font-size:29px;font-weight:800;margin:10px 0 4px}.hint{font-size:11px;color:#94a3b8}
+.panel h2{font-size:16px;margin:0 0 8px}.panel p{font-size:13px;line-height:1.6;color:var(--muted);margin:0}
+.section{display:none}.section.active{display:block}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.refresh{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:8px;padding:9px 12px;font-size:12px}
+.status{font-size:12px;color:#64748b;margin-top:12px;min-height:16px}
+.bank{margin-top:18px;border:1px solid #dbe3ed;border-radius:10px;padding:17px;background:#f8fafc}
+.bank-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{font-size:11px;border-radius:20px;padding:5px 9px;background:#e2e8f0;color:#475569;font-weight:700}
+.bank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.bank-metric{background:#fff;border:1px solid var(--line);padding:13px;border-radius:8px}
+.bank-metric span{display:block;font-size:11px;color:#64748b}.bank-metric strong{display:block;font-size:18px;margin-top:6px}
+.note{font-size:11px!important;color:#64748b!important;margin-top:12px!important}
+@media(max-width:850px){.layout{display:block}aside{width:100%;border-right:0;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:9px}.group{display:none}.nav{white-space:nowrap;width:auto}.cards{grid-template-columns:1fr}.bank-grid{grid-template-columns:1fr}main{padding:20px 14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">BB SERVICES<small>ADMINISTRATION PORTAL</small></div>
+ <div class="head-right"><span id="signedIn">Verifying access…</span><button class="logout" id="logoutBtn" type="button">Sign Out</button></div>
+</header>
+<div class="layout">
+<aside aria-label="Admin navigation">
+ <div class="group">Operations</div>
+ <button class="nav active" data-target="dashboard">Dashboard</button>
+ <button class="nav" data-target="bookings">Bookings</button>
+ <button class="nav" data-target="payments">Payments</button>
+ <button class="nav" data-target="schedule">Schedule</button>
+ <button class="nav" data-target="waitlist">Wait List</button>
+ <div class="group">People</div>
+ <button class="nav" data-target="customers">Customers</button>
+ <button class="nav" data-target="employees">Employee Records</button>
+ <div class="group">Assets</div>
+ <button class="nav" data-target="fleet">Fleet &amp; Equipment</button>
+ <div class="group">Finances</div>
+ <button class="nav" data-target="analytics">Revenue Analytics</button>
+ <button class="nav" data-target="company-finances">Company Finances</button>
+ <button class="nav" data-target="tax-draw">Tax &amp; Owner Draw</button>
+ <button class="nav" data-target="optimization">Business Optimization</button>
+ <div class="group">Administration</div>
+ <button class="nav" data-target="communications">Communications</button>
+ <button class="nav" data-target="policies">Policies</button>
+ <button class="nav" data-target="accessibility">Admin Accessibility</button>
+ <button class="nav" data-target="security">Security &amp; Activity</button>
+ <button class="nav" data-target="settings">Business Settings</button>
+</aside>
+<main>
+ <section class="section active" id="dashboard">
+  <div class="eyebrow">Overview</div><h1>Business Dashboard</h1>
+  <p class="intro">BB Services LLC · Current activity from the new admin database.</p>
+  <div class="cards">
+   <div class="card"><div class="label">Revenue</div><div class="value" id="revenueValue">—</div><div class="hint">Verified customer payments</div></div>
+   <div class="card"><div class="label">Bookings</div><div class="value" id="bookingsValue">—</div><div class="hint">Booking requests received</div></div>
+   <div class="card"><div class="label">Payments Pending</div><div class="value" id="pendingValue">—</div><div class="hint">Invoices awaiting full payment</div></div>
+  </div>
+  <div class="panel"><div class="section-head"><h2>Dashboard Status</h2><button class="refresh" id="refreshBtn" type="button">Refresh figures</button></div><p id="dashboardMessage">Loading your business figures…</p><div class="status" id="lastUpdated"></div></div>
+ </section>
+ <section class="section" id="bookings"><div class="eyebrow">Operations</div><h1>Bookings</h1><p class="intro">Customer booking requests and job intake.</p><div class="panel"><h2>Bookings module</h2><p>This section is staged. Booking records will be connected and tested before any live website changes.</p></div></section>
+ <section class="section" id="payments"><div class="eyebrow">Operations</div><h1>Payments</h1><p class="intro">Customer payments and invoice balances.</p><div class="panel"><h2>Payments module</h2><p>This section is staged. Payment verification and invoice actions will be connected and tested separately.</p></div></section>
+ <section class="section" id="schedule"><div class="eyebrow">Operations</div><h1>Schedule</h1><p class="intro">Upcoming jobs and crew scheduling.</p><div class="panel"><h2>Schedule module</h2><p>This section is staged for the employee schedule and job calendar connection.</p></div></section>
+ <section class="section" id="waitlist"><div class="eyebrow">Operations</div><h1>Wait List</h1><p class="intro">Customers waiting for an available service date.</p><div class="panel"><h2>Wait List module</h2><p>This section is staged. The wait-list workflow will be connected after its database structure is verified.</p></div></section>
+ <section class="section" id="customers"><div class="eyebrow">People</div><h1>Customers</h1><p class="intro">Customer records and contact details.</p><div class="panel"><h2>Customers module</h2><p>This section is staged for customer record management.</p></div></section>
+ <section class="section" id="employees"><div class="eyebrow">People</div><h1>Employee Records</h1><p class="intro">Employee profiles, schedules, and time records.</p><div class="panel"><h2>Employee Records module</h2><p>This section is staged for employee record management.</p></div></section>
+ <section class="section" id="fleet"><div class="eyebrow">Assets</div><h1>Fleet &amp; Equipment</h1><p class="intro">Company vehicles, equipment, and maintenance records.</p><div class="panel"><h2>Fleet &amp; Equipment module</h2><p>This section is staged for asset and maintenance tracking.</p></div></section>
+ <section class="section" id="analytics"><div class="eyebrow">Finances</div><h1>Revenue Analytics</h1><p class="intro">Revenue trends and service performance.</p><div class="panel"><h2>Revenue Analytics module</h2><p>This section is staged for reporting from verified payments and completed jobs.</p></div></section>
+ <section class="section" id="company-finances"><div class="eyebrow">Finances</div><h1>Company Finances</h1><p class="intro">Company cash position, income, and business expenses.</p><div class="panel"><h2>Eastern Bank connection</h2><div class="bank"><div class="bank-top"><strong>BB Services LLC · Business Checking</strong><span class="pill">Not connected yet</span></div><div class="bank-grid"><div class="bank-metric"><span>Bank available balance</span><strong>Awaiting connection</strong></div><div class="bank-metric"><span>Pending bank activity</span><strong>Awaiting connection</strong></div><div class="bank-metric"><span>Net company cash</span><strong>Awaiting setup</strong></div></div><p class="note">The secure bank-link feature will be added after the business account is open and the connection provider is configured. Your bank login password will not be stored in this portal. Bank balance and net company cash will be shown as separate figures.</p></div></div></section>
+ <section class="section" id="tax-draw"><div class="eyebrow">Finances</div><h1>Tax &amp; Owner Draw</h1><p class="intro">Tax reserves, retained earnings, and owner distributions.</p><div class="panel"><h2>Tax &amp; Owner Draw module</h2><p>This section is staged for financial allocation tracking.</p></div></section>
+ <section class="section" id="optimization"><div class="eyebrow">Finances</div><h1>Business Optimization</h1><p class="intro">Business performance and operating improvements.</p><div class="panel"><h2>Business Optimization module</h2><p>This section is staged for operating and financial performance tools.</p></div></section>
+ <section class="section" id="communications"><div class="eyebrow">Administration</div><h1>Communications</h1><p class="intro">Customer and internal business communications.</p><div class="panel"><h2>Communications module</h2><p>This section is staged for communication tools.</p></div></section>
+ <section class="section" id="policies"><div class="eyebrow">Administration</div><h1>Policies</h1><p class="intro">Company policies and customer terms.</p><div class="panel"><h2>Policies module</h2><p>This section is staged for policy management.</p></div></section>
+ <section class="section" id="accessibility"><div class="eyebrow">Administration</div><h1>Admin Accessibility</h1><p class="intro">Administrative access and role settings.</p><div class="panel"><h2>Admin Accessibility module</h2><p>This section is staged. Role changes will be protected and tested before activation.</p></div></section>
+ <section class="section" id="security"><div class="eyebrow">Administration</div><h1>Security &amp; Activity</h1><p class="intro">Administrative sign-ins and recorded activity.</p><div class="panel"><h2>Security &amp; Activity module</h2><p>This section is staged for security events and activity history.</p></div></section>
+ <section class="section" id="settings"><div class="eyebrow">Administration</div><h1>Business Settings</h1><p class="intro">Company-wide administrative settings.</p><div class="panel"><h2>Business Settings module</h2><p>This section is staged for business settings.</p></div></section>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://xwgjoattpcrmetwqlywp.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_ON4Jr1RFoEJoWta7d6ItEQ_gxI3o3il";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(Number(n)||0);
+document.querySelectorAll(".nav").forEach(button=>button.addEventListener("click",()=>{
+ document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b===button));
+ document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===button.dataset.target));
+}));
+$("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();location.href="admin-login.html";});
+async function loadFigures(){
+ $("dashboardMessage").textContent="Refreshing figures…";
+ try{
+  const sessionResult=await db.auth.getSession();
+  const session=sessionResult.data.session;
+  if(!session){location.href="admin-login.html";return;}
+  const [profile,bookingCount,invoiceRows,paymentRows]=await Promise.all([
+   db.from("admin_profiles").select("display_name,role,is_active").eq("user_id",session.user.id).maybeSingle(),
+   db.from("booking_requests").select("id",{count:"exact",head:true}),
+   db.from("invoices").select("status,total_amount,amount_paid"),
+   db.from("payments").select("amount,status")
+  ]);
+  if(profile.error)throw profile.error;
+  if(!profile.data||!profile.data.is_active||profile.data.role!=="super_admin"){await db.auth.signOut();throw new Error("This account does not have active Super Admin access.");}
+  for(const result of [bookingCount,invoiceRows,paymentRows])if(result.error)throw result.error;
+  const verifiedRevenue=(paymentRows.data||[]).filter(p=>p.status==="verified").reduce((sum,p)=>sum+Number(p.amount||0),0);
+  const pendingInvoices=(invoiceRows.data||[]).filter(i=>["issued","partially_paid","overdue"].includes(i.status)&&Number(i.total_amount||0)>Number(i.amount_paid||0)).length;
+  $("revenueValue").textContent=money(verifiedRevenue);
+  $("bookingsValue").textContent=String(bookingCount.count??0);
+  $("pendingValue").textContent=String(pendingInvoices);
+  $("signedIn").textContent=(profile.data.display_name||session.user.email)+" · Super Admin";
+  $("dashboardMessage").textContent="Your dashboard figures are connected to the new BB Services database.";
+  $("lastUpdated").textContent="Last refreshed: "+new Date().toLocaleString();
+ }catch(error){
+  $("dashboardMessage").textContent="Could not load dashboard figures: "+(error.message||"Unknown error");
+  $("lastUpdated").textContent="Please refresh or sign in again.";
+ }
+}
+$("refreshBtn").addEventListener("click",loadFigures);
+loadFigures();
+</script>
+
+<script src="admin-portal-modules.js?v=1"></script>
+
+<script src="admin-portal-operations.js?v=1"></script>
+</body>
+</html>
