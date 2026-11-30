@@ -143,11 +143,11 @@ loadFigures();
 
 <script src="admin-portal-operations.js?v=7"></script>
 <script src="admin-portal-finances.js?v=4"></script>
-<script src="admin-portal-administration.js?v=5"></script>
+<script src="admin-portal-administration.js?v=6"></script>
 <script>
 window.addEventListener("load",function(){
  const labels={bookings:"Bookings",payments:"Payments",schedule:"Schedule",waitlist:"Wait List",customers:"Customers",employees:"Employee Records",fleet:"Fleet & Equipment",analytics:"Revenue Analytics", "tax-draw":"Tax & Owner Draw",optimization:"Business Optimization",communications:"Communications",policies:"Policies",accessibility:"Admin Accessibility",security:"Security & Activity",settings:"Business Settings"};
- Object.keys(labels).forEach(function(id){const section=document.getElementById(id),panel=section&&section.querySelector(".panel");if(panel&&panel.textContent.includes("Loading production records…")){panel.innerHTML="<h2>"+labels[id]+"</h2><p class=\"bb-status\">This module did not finish initializing. Refresh the portal; if it remains here, report this section name so its startup error can be traced.</p>";}});
+ Object.keys(labels).forEach(function(id){const section=document.getElementById(id),panel=section&&section.querySelector(".panel");if(panel&&panel.textContent.includes("Loading production records…")){const adminScriptMissing=id==="accessibility"&&!window.BBAdministrationScriptStarted;panel.innerHTML="<h2>"+labels[id]+"</h2><p class=\"bb-status\">"+(adminScriptMissing?"The administration script did not start in this browser. The page may have received an outdated or failed script response. Refresh once; if this remains, open the browser Console and share the first red error.":"This module did not finish initializing. Refresh the portal; if it remains here, report this section name so its startup error can be traced.")+"</p>";}});
 });
 </script>
 </body>
