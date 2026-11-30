@@ -1,4 +1,4 @@
- (function(){ 
+(function(){
  const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const money=v=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(Number(v)||0);
  const $=id=>document.getElementById(id);
@@ -48,34 +48,44 @@
  }
  async function mountAccess(){
   const s=$("accessibility"),p=s&&s.querySelector(".panel");if(!p)return;
-  const u=await db.auth.getUser();const profile=u.data.user?await db.from("admin_profiles").select("email,display_name,role,is_active").eq("user_id",u.data.user.id).maybeSingle():{data:null,error:null};
-  if(profile.error||!profile.data||profile.data.role!=="super_admin"||profile.data.is_active!==true){
-   p.innerHTML='<h2>Admin access</h2><p class="bb-status">An active Super Admin account is required to manage partner invitations.</p>';return;
+  p.innerHTML='<h2>Partner administrator accounts</h2><p class="bb-status" id="bbAccessStatus">Checking your administrator session…</p>';
+  const status=()=> $("bbAccessStatus");
+  try {
+   const u=await db.auth.getUser();
+   if(u.error)throw u.error;
+   if(!u.data.user){p.innerHTML='<h2>Admin access</h2><p class="bb-status">Your session is not active. Please sign in again.</p>';return;}
+   const profile=await db.from("admin_profiles").select("email,display_name,role,is_active").eq("user_id",u.data.user.id).maybeSingle();
+   if(profile.error)throw profile.error;
+   if(!profile.data||profile.data.role!=="super_admin"||profile.data.is_active!==true){
+    p.innerHTML='<h2>Admin access</h2><p class="bb-status">An active Super Admin account is required to manage partner invitations.</p>';return;
+   }
+   p.innerHTML='<h2>Partner administrator accounts</h2><p class="bb-status">Signed in as '+esc(profile.data.email||u.data.user.email)+' · Super Admin</p><p>Generate a private, one-time invitation link for each approved partner. Share each link directly with its intended recipient. They will create their own password; you will never see or set it.</p><form id="bbPartnerInviteForm"><div class="bb-form-grid"><label class="bb-field"><span>Alex — email address</span><input name="alex_email" type="email" value="agaudettesr33@icloud.com" required autocomplete="off"></label><label class="bb-field"><span>Shawn — email address</span><input name="shawn_email" type="email" value="shawn12582@gmail.com" required autocomplete="off"></label><label class="bb-field"><span>Assigned role</span><input value="Super Admin" disabled></label></div><div class="bb-modal-actions"><button class="bb-primary" id="bbInviteAlex" type="button">Generate Alex link</button><button class="bb-primary" id="bbInviteShawn" type="button">Generate Shawn link</button></div><p class="bb-status" id="bbInviteStatus" aria-live="polite"></p><div class="bb-invite-link" id="bbAlexLinkBox" hidden><strong>Alex's private invitation link</strong><input id="bbAlexLink" type="text" readonly aria-label="Alex invitation link"><button class="bb-primary" id="bbCopyAlex" type="button">Copy Alex link</button></div><div class="bb-invite-link" id="bbShawnLinkBox" hidden><strong>Shawn's private invitation link</strong><input id="bbShawnLink" type="text" readonly aria-label="Shawn invitation link"><button class="bb-primary" id="bbCopyShawn" type="button">Copy Shawn link</button></div></form><div class="bb-tax-notice"><strong>Security</strong><p>Only the two approved partner email addresses can be invited. Generating a link creates the partner account invitation. Each link is private and can be used once. Share it only with the named partner; anyone who obtains it may be able to claim the invitation before they do. Link expiry follows your Supabase Auth settings.</p></div>';
+   const generate=async(which)=>{
+    const form=$("bbPartnerInviteForm"),email=form.elements[which+"_email"].value.trim().toLowerCase(),button=$(which==="alex"?"bbInviteAlex":"bbInviteShawn"),msg=$("bbInviteStatus"),box=$(which==="alex"?"bbAlexLinkBox":"bbShawnLinkBox"),field=$(which==="alex"?"bbAlexLink":"bbShawnLink");
+    if(!email){msg.textContent="Enter the partner email address.";return;}
+    button.disabled=true;msg.textContent="Generating a private invitation link…";
+    try{
+     const result=await db.functions.invoke("register-super-admin",{body:{email}});
+     if(result.error)throw result.error;
+     if(result.data?.error)throw new Error(result.data.error);
+     if(!result.data?.invitation_url)throw new Error("The server did not return an invitation link.");
+     field.value=result.data.invitation_url;box.hidden=false;
+     msg.textContent="Private invitation link created for "+email+". Copy it and send it directly to that partner.";
+    }catch(error){msg.textContent="Link generation failed: "+(error.message||"Unknown error");}
+    finally{button.disabled=false;}
+   };
+   const copy=async(which)=>{
+    const field=$(which==="alex"?"bbAlexLink":"bbShawnLink"),msg=$("bbInviteStatus");
+    try{await navigator.clipboard.writeText(field.value);msg.textContent="Invitation link copied. Send it only to "+(which==="alex"?"Alex":"Shawn")+".";
+    }catch{field.focus();field.select();msg.textContent="Select and copy the invitation link manually. Share it only with the intended partner.";}
+   };
+   $("bbInviteAlex").onclick=()=>generate("alex");$("bbInviteShawn").onclick=()=>generate("shawn");
+   $("bbCopyAlex").onclick=()=>copy("alex");$("bbCopyShawn").onclick=()=>copy("shawn");
+  } catch(error) {
+   if(status())status().textContent="Could not load administrator access: "+(error.message||"Unknown error");
   }
-  p.innerHTML='<h2>Partner administrator accounts</h2><p class="bb-status">Signed in as '+esc(profile.data.email)+' · Super Admin</p><p>Generate a private, one-time invitation link for each approved partner. Share each link directly with its intended recipient. They will create their own password; you will never see or set it.</p><form id="bbPartnerInviteForm"><div class="bb-form-grid"><label class="bb-field"><span>Alex — email address</span><input name="alex_email" type="email" value="agaudettesr33@icloud.com" required autocomplete="off"></label><label class="bb-field"><span>Shawn — email address</span><input name="shawn_email" type="email" value="shawn12582@gmail.com" required autocomplete="off"></label><label class="bb-field"><span>Assigned role</span><input value="Super Admin" disabled></label></div><div class="bb-modal-actions"><button class="bb-primary" id="bbInviteAlex" type="button">Generate Alex link</button><button class="bb-primary" id="bbInviteShawn" type="button">Generate Shawn link</button></div><p class="bb-status" id="bbInviteStatus" aria-live="polite"></p><div class="bb-invite-link" id="bbAlexLinkBox" hidden><strong>Alex's private invitation link</strong><input id="bbAlexLink" type="text" readonly aria-label="Alex invitation link"><button class="bb-primary" id="bbCopyAlex" type="button">Copy Alex link</button></div><div class="bb-invite-link" id="bbShawnLinkBox" hidden><strong>Shawn's private invitation link</strong><input id="bbShawnLink" type="text" readonly aria-label="Shawn invitation link"><button class="bb-primary" id="bbCopyShawn" type="button">Copy Shawn link</button></div></form><div class="bb-tax-notice"><strong>Security</strong><p>Only the two approved partner email addresses can be invited. Generating a link creates the partner account invitation. Each link is private and can be used once. Share it only with the named partner; anyone who obtains it may be able to claim the invitation before they do. Link expiry follows your Supabase Auth settings.</p></div>';
-  const generate=async(which)=>{
-   const form=$("bbPartnerInviteForm"),email=form.elements[which+"_email"].value.trim().toLowerCase(),button=$(which==="alex"?"bbInviteAlex":"bbInviteShawn"),status=$("bbInviteStatus"),box=$(which==="alex"?"bbAlexLinkBox":"bbShawnLinkBox"),field=$(which==="alex"?"bbAlexLink":"bbShawnLink");
-   if(!email){status.textContent="Enter the partner email address.";return;}
-   button.disabled=true;status.textContent="Generating a private invitation link…";
-   const result=await db.functions.invoke("register-super-admin",{body:{email}});
-   if(result.error){status.textContent="Link generation failed: "+result.error.message;button.disabled=false;return;}
-   if(result.data?.error){status.textContent="Link generation failed: "+result.data.error;button.disabled=false;return;}
-   if(!result.data?.invitation_url){status.textContent="The server did not return an invitation link. Contact the portal administrator before trying again.";button.disabled=false;return;}
-   field.value=result.data.invitation_url;box.hidden=false;
-   status.textContent="Private invitation link created for "+email+". Copy it and send it directly to that partner.";
-   button.disabled=false;
-  };
-  const copy=async(which)=>{
-   const field=$(which==="alex"?"bbAlexLink":"bbShawnLink"),status=$("bbInviteStatus");
-   try{await navigator.clipboard.writeText(field.value);status.textContent="Invitation link copied. Send it only to "+(which==="alex"?"Alex":"Shawn")+".";
-   }catch{field.focus();field.select();status.textContent="Select and copy the invitation link manually. Share it only with the intended partner.";}
-  };
-  $("bbInviteAlex").onclick=()=>generate("alex");
-  $("bbInviteShawn").onclick=()=>generate("shawn");
-  $("bbCopyAlex").onclick=()=>copy("alex");
-  $("bbCopyShawn").onclick=()=>copy("shawn");
  }
- function styles(){const s=document.createElement("style");s.textContent='.bb-fin-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:16px 0}.bb-fin-metric{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:13px}.bb-fin-metric span{display:block;color:#64748b;font-size:11px}.bb-fin-metric strong{display:block;font-size:18px;margin-top:6px}#bbPolicyForm textarea,#bbCommsForm textarea{min-height:100px}.bb-invite-link{display:grid;gap:9px;margin:14px 0;padding:14px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc}.bb-invite-link input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px}';document.head.appendChild(s);}
+ function styles(){const s=document.createElement("style");s.textContent='.bb-invite-link{display:grid;gap:9px;margin:14px 0;padding:14px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc}.bb-invite-link input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px}.bb-fin-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:16px 0}.bb-fin-metric{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:13px}.bb-fin-metric span{display:block;color:#64748b;font-size:11px}.bb-fin-metric strong{display:block;font-size:18px;margin-top:6px}#bbPolicyForm textarea,#bbCommsForm textarea{min-height:100px}';document.head.appendChild(s);}
  async function start(){styles();await Promise.all([mountOptimization(),mountSettings(),mountPolicies(),mountCommunications(),mountSecurity(),mountAccess()]);}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
