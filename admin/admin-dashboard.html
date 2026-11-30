@@ -101,7 +101,7 @@ async function loadFigures(){
   const session=sessionResult.data.session;
   if(!session){location.href="admin-login.html";return;}
   const [profile,bookingCount,invoiceRows,paymentRows]=await Promise.all([
-   db.from("admin_profiles").select("display_name,role,is_active").eq("user_id",session.user.id).maybeSingle(),
+   db.from("admin_profiles").select("role,is_active").eq("user_id",session.user.id).maybeSingle(),
    db.from("booking_requests").select("id",{count:"exact",head:true}),
    db.from("invoices").select("status,total_amount,amount_paid"),
    db.from("payments").select("amount,status")
@@ -114,7 +114,7 @@ async function loadFigures(){
   $("revenueValue").textContent=money(verifiedRevenue);
   $("bookingsValue").textContent=String(bookingCount.count??0);
   $("pendingValue").textContent=String(pendingInvoices);
-  $("signedIn").textContent=(profile.data.display_name||session.user.email)+" · Super Admin";
+  $("signedIn").textContent="Super Admin";
   $("dashboardMessage").textContent="Your dashboard figures are connected to the new BB Services database.";
   $("lastUpdated").textContent="Last refreshed: "+new Date().toLocaleString();
  }catch(error){
