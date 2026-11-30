@@ -24,10 +24,14 @@ h1{font-size:46px;line-height:1.12;margin:8px 0 14px;color:var(--ink)}
 .panel.full{grid-column:1/-1}.panel h2{font-size:22px;color:var(--ink);margin-bottom:10px}.panel p{color:var(--muted);font-size:14px;margin-bottom:12px}.panel p:last-child{margin-bottom:0}
 ul{padding-left:20px;color:var(--muted);font-size:14px}li{margin:7px 0}
 .callout{background:#111827;color:#fff;border-radius:16px;padding:30px;margin-top:20px}.callout h2{margin-bottom:8px}.callout p{color:#dbe4ef;font-size:14px}
-.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}.cta h2{color:var(--ink);margin-bottom:5px}.cta p{color:var(--muted);font-size:14px}.button{display:inline-block;background:var(--red);color:#fff;padding:12px 20px;border-radius:9px;font-weight:800;font-size:14px}
+.application-section{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);box-shadow:0 3px 14px rgba(15,23,42,.05)}
+.application-section h2{font-size:28px;color:var(--ink);margin-bottom:8px}
+.application-section>p{color:var(--muted);font-size:14px;margin-bottom:18px}
+.application-frame{display:block;width:100%;height:5600px;border:0;border-radius:10px;background:#fff}
+.application-fallback{display:inline-block;margin-top:14px;color:var(--red-dark);font-size:14px;font-weight:800;text-decoration:underline}
 .back{display:inline-block;color:var(--red);font-weight:800;margin-top:28px}
 footer{background:#0b1220;color:#fff}.foot{max-width:1200px;margin:auto;padding:30px 24px}.links{display:flex;gap:20px;flex-wrap:wrap}.links a{color:#cbd5e1;font-size:12px}.legal{border-top:1px solid #1f2937;margin-top:20px;padding-top:15px;color:#7f8ea3;font-size:11px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:38px}.hero-inner{padding-top:52px}.cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:38px}.hero-inner{padding-top:52px}.application-frame{height:6200px}}
 </style>
 </head>
 <body>
@@ -43,44 +47,49 @@ footer{background:#0b1220;color:#fff}.foot{max-width:1200px;margin:auto;padding:
 <main class="wrap">
 <div class="grid">
 <section class="panel full"><h2>More Than Just One Job</h2>
-<p>Working for BB SERVICES means being part of a company where your day-to-day work can involve many different services. Depending on your position, training, and the needs of the business, you may work on services such as automotive work, oil changes, cleaning, property services, and other services BB offers to customers.</p>
-<p>You may not know exactly which service you will be performing every day, but you can expect your schedule to remain relatively consistent from week to week while your day-to-day work may change. We believe this gives employees the opportunity to build a variety of skills while continuing to grow within BB SERVICES.</p></section>
+<p>Working for BB SERVICES means being part of a company where your day-to-day work can involve different services. Depending on your position, training, and the needs of the business, you may work on services such as junk removal, snow removal, and other property services BB offers to customers.</p>
+<p>You may not know exactly which service you will be performing every day, but you can expect your work to reflect the needs of the business and the position you are hired for. We believe this gives employees the opportunity to build a variety of skills while continuing to grow within BB SERVICES.</p></section>
 <section class="panel"><h2>What You Can Expect</h2>
-<p>BB SERVICES is being built around the idea that employees should be trusted to work rather than have someone constantly standing over them. We want employees who can think for themselves, make educated decisions, use good judgment, and ask for help when they genuinely need it.</p>
+<p>BB SERVICES wants employees who can think for themselves, make educated decisions, use good judgment, and ask for help when they genuinely need it.</p>
 <p>As employees gain experience, they may have opportunities to learn additional services and responsibilities and expand their role within BB SERVICES.</p></section>
 <section class="panel"><h2>Growing With BB</h2>
-<p>Our goal is to help employees continue developing their skills while building their future with BB SERVICES. Training may cover automotive services, cleaning, property services, and other areas as the business grows.</p>
-<p>As BB expands, the company may also provide company vehicles and other resources to help employees perform their work without relying entirely on personal vehicles and fuel.</p></section>
+<p>Our goal is to help employees continue developing their skills while building their future with BB SERVICES. Training may cover junk removal, snow removal, property maintenance, and other areas as the business grows.</p>
+<p>As BB expands, the company may also provide company vehicles and other resources to help employees perform their work.</p></section>
 <section class="panel full"><h2>What BB Expects From You</h2>
 <ul>
-<li>Show up for scheduled shifts and arrive on time.</li><li>Be available for at least <strong>30 scheduled hours per week</strong>.</li><li>Take your responsibilities seriously and perform the work you were hired to do.</li><li>Work independently while following BB policies and safety standards.</li><li>Be willing to learn new services through proper training.</li><li>Know your limits and ask for assistance rather than attempting work you are not trained to perform.</li><li>Treat customers, coworkers, and management with respect.</li><li>Remain professional even when dealing with difficult customers or stressful situations.</li><li>Work cooperatively with coworkers without using seniority to avoid responsibilities or mistreat others.</li><li>Take care of customer property, company vehicles, equipment, tools, and other resources.</li><li>Communicate with management when an important problem, emergency, absence, accident, or other situation occurs.</li><li>Be willing to travel to different cities for service calls and, when required by the position, travel outside of South Carolina.</li><li>Meet the physical requirements of the position, including extended periods on your feet and the ability to lift <strong>50 pounds or more without assistance</strong> when required by the position.</li><li>Represent BB SERVICES professionally at every customer location.</li>
+<li>Show up for scheduled shifts and arrive on time.</li><li>Take your responsibilities seriously and perform the work you were hired to do.</li><li>Work independently while following BB policies and safety standards.</li><li>Be willing to learn new services through proper training.</li><li>Know your limits and ask for assistance rather than attempting work you are not trained to perform.</li><li>Treat customers, coworkers, and management with respect.</li><li>Remain professional even when dealing with difficult customers or stressful situations.</li><li>Work cooperatively with coworkers.</li><li>Take care of customer property, company vehicles, equipment, tools, and other resources.</li><li>Communicate with management when an important problem, emergency, absence, accident, or other situation occurs.</li><li>Be willing to travel to different customer locations within the company's service area.</li><li>Be able to perform the essential duties of the position, with or without reasonable accommodation.</li><li>Represent BB SERVICES professionally at every customer location.</li>
 </ul></section>
 <section class="panel"><h2>Respect Goes Both Ways</h2>
 <p>BB SERVICES believes employees deserve to be treated with respect, and we expect employees to give that same respect to customers, coworkers, and management.</p>
-<p>BB may have employees who are older or more experienced than the business owner. That does not change the professional relationship. The owner is responsible for operating BB SERVICES, establishing company standards, making management decisions, and employing the people who work for the company.</p>
+<p>The Operations Manager and supervisors are responsible for directing work, establishing company standards, and making day-to-day operational decisions.</p>
 <p>We are looking for people who can work professionally within that structure regardless of age or experience.</p></section>
 <section class="panel"><h2>Customers Come First</h2>
 <p>Every customer interaction matters. Employees are expected to remain courteous, professional, and respectful regardless of a customer's personality or attitude.</p>
-<p>Customers trust BB SERVICES with their homes, vehicles, belongings, property, and private information. Employees are expected to respect that trust and maintain appropriate professional boundaries.</p></section>
+<p>Customers trust BB SERVICES with their homes, belongings, property, and private information. Employees are expected to respect that trust and maintain appropriate professional boundaries.</p></section>
 <section class="panel"><h2>Safety & Responsibility</h2>
 <p>Getting the job done is important, but getting the job done safely is part of the job.</p>
 <p>Employees are expected to use proper safety procedures, follow training, use equipment correctly, and make safety a consideration in every decision they make.</p>
-<p>BB understands that accidents and honest mistakes can happen. Employees are expected to report problems honestly and promptly rather than hiding them. Reckless behavior or intentional disregard of company standards may result in disciplinary action.</p></section>
+<p>Employees are expected to report problems honestly and promptly rather than hiding them. Reckless behavior or intentional disregard of company standards may result in disciplinary action.</p></section>
 <section class="panel"><h2>Professionalism & Teamwork</h2>
 <p>You do not have to be best friends with everyone you work with. You do have to be able to work alongside them professionally.</p>
 <p>BB SERVICES does not use seniority as an excuse for employees to pawn off responsibilities, bully coworkers, or prevent another employee from learning or participating in the work.</p></section>
 <section class="panel"><h2>Social Media & Representing BB</h2>
 <p>Employees may help promote BB SERVICES through appropriate social media and other content. Customer privacy, company property, employee safety, and confidential information must always come first.</p>
-<p>Employees may not use customer property, customer information, or BB company vehicles as personal content opportunities without proper authorization. Employees are also expected to understand that intentionally using their work connection to damage BB SERVICES or mislead the public about the company is not acceptable, subject to applicable law and protected activity.</p></section>
+<p>Employees may not use customer property, customer information, or BB company vehicles as personal content opportunities without proper authorization. Employees are also expected to respect applicable law and protected activity.</p></section>
 <section class="panel"><h2>Equal Employment Opportunity</h2>
-<p>BB SERVICES is committed to following applicable federal and South Carolina employment laws and does not make employment decisions based on legally protected characteristics.</p>
-<p>The applicable laws may include the <strong>South Carolina Human Affairs Law</strong> and applicable federal employment laws. Employment decisions are based on legitimate considerations such as qualifications, availability, skills, experience, job requirements, performance, conduct, and the needs of the business, subject to applicable law.</p></section>
+<p>BB SERVICES is committed to following applicable federal and state employment laws and does not make employment decisions based on legally protected characteristics.</p>
+<p>Employment decisions are based on legitimate considerations such as qualifications, availability, skills, experience, job requirements, performance, conduct, and the needs of the business, subject to applicable law.</p></section>
 <section class="panel full"><h2>Before You Apply</h2>
-<p>Please make sure you understand the basic expectations of the position before submitting an application. BB SERVICES positions may require 30 hours or more of weekly availability, travel between cities and, when required, outside of South Carolina, extended periods of standing and physical activity, lifting 50 pounds or more without assistance when required, learning different services, professional customer interaction, reliable attendance, teamwork, and following BB safety and service standards.</p>
-<p>If these expectations do not fit your availability, abilities, or the type of workplace you are looking for, BB SERVICES may not be the right fit.</p></section>
+<p>Please make sure you understand the basic expectations of the position before submitting an application. BB SERVICES positions may require availability that fits the work schedule, travel between customer locations, physical activity, learning different services, professional customer interaction, reliable attendance, teamwork, and following BB safety and service standards.</p>
+<p>If these expectations do not fit your availability or the type of workplace you are looking for, BB SERVICES may not be the right fit.</p></section>
 </div>
 <div class="callout"><h2>Our Goal</h2><p>We are looking for people who want to work, learn, grow, and help us build a company that customers and employees can trust.</p></div>
-<section class="cta"><div><h2>Interested in Joining BB?</h2><p>To apply, complete the BB SERVICES LLC employment application using the Google Forms link. The application link will be posted here soon.</p><p><strong>Application follow-up:</strong> BB SERVICES LLC will independently contact applicants if we wish to move forward with their application. If you have not heard from us within two weeks after submitting your application, please feel free to re-apply.</p></div><span class="button" aria-disabled="true">APPLICATION FORM COMING SOON</span></section>
+<section class="application-section" id="application">
+<h2>BB SERVICES LLC Job Application</h2>
+<p>Complete the application below. The form is displayed across the full width of this page. If it does not load, use the link underneath to open the application directly.</p>
+<iframe class="application-frame" src="https://docs.google.com/forms/d/e/1FAIpQLSeXBc08KsCaxHnpON8stYVO0xDl8posL_D3c7EbTwFLfuyc-g/viewform?embedded=true" title="BB SERVICES LLC Job Application" loading="lazy">Loading application…</iframe>
+<a class="application-fallback" href="https://docs.google.com/forms/d/e/1FAIpQLSeXBc08KsCaxHnpON8stYVO0xDl8posL_D3c7EbTwFLfuyc-g/viewform" target="_blank" rel="noopener">Open the job application in a new tab</a>
+</section>
 <a class="back" href="index.html">← Back to BB SERVICES</a>
 </main>
 <footer><div class="foot"><div class="links"><a href="all-services.html">All Services</a><a href="careers.html">Careers</a><a href="our-company.html">Our Company</a><a href="help.html">Help</a><a href="accessibility.html">Accessibility</a><a href="terms-of-use.html">Terms of Use</a><a href="privacy-notice.html">Privacy Notice</a></div><div class="legal">BB SERVICES LLC.</div></div></footer>
