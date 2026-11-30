@@ -70,6 +70,6 @@ async function mountAnalytics(){
  document.getElementById("bbAnalyticsRows").innerHTML=Object.keys(by).map(k=>'<tr><td>'+esc2(k)+'</td><td>'+by[k].n+'</td><td>'+money2(by[k].v)+'</td></tr>').join("")||'<tr><td colspan="3">No completed jobs yet.</td></tr>';
  document.getElementById("bbAnalyticsStatus").textContent="Live figures from verified payments and completed jobs.";
 }
-async function start(){addStyle2();await Promise.all([mountSchedule(),mountPayments(),mountAnalytics()]);}
+async function start(){addStyle2();await Promise.all([mountSchedule(),mountPayments(),mountAnalytics()]);window.BBPortalOperationsReady=true;}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
