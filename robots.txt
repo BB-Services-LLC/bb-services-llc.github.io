@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /admin-entry.html
+Disallow: /admin-login.html
+Disallow: /admin-v2.html
+Disallow: /admin-secure.html
+Disallow: /employee-login.html
+Disallow: /employee-portal.html
