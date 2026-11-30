@@ -54,6 +54,7 @@ h1{font-size:27px;margin:6px 0 8px}.intro{color:var(--muted);font-size:13px;marg
  <button class="nav" data-target="employees">Employee Records</button>
  <div class="group">Assets</div>
  <button class="nav" data-target="fleet">Fleet &amp; Equipment</button>
+ <button class="nav" data-target="inventory">Inventory Manager</button>
  <div class="group">Finances</div>
  <button class="nav" data-target="analytics">Revenue Analytics</button>
  <button class="nav" data-target="company-finances">Company Finances</button>
@@ -77,6 +78,7 @@ h1{font-size:27px;margin:6px 0 8px}.intro{color:var(--muted);font-size:13px;marg
  <section class="section" id="customers"><div class="eyebrow">People</div><h1>Customers</h1><p class="intro">Customer records and contact details.</p><div class="panel"><h2>Customers module</h2><p>Loading production records…</p></div></section>
  <section class="section" id="employees"><div class="eyebrow">People</div><h1>Employee Records</h1><p class="intro">Employee profiles, schedules, and time records.</p><div class="panel"><h2>Employee Records module</h2><p>Loading production records…</p></div></section>
  <section class="section" id="fleet"><div class="eyebrow">Assets</div><h1>Fleet &amp; Equipment</h1><p class="intro">Company vehicles, equipment, and maintenance records.</p><div class="panel"><h2>Fleet &amp; Equipment module</h2><p>Loading production records…</p></div></section>
+ <section class="section" id="inventory"><div class="eyebrow">Assets</div><h1>Inventory Manager</h1><p class="intro">Track company supplies, materials, stock levels, unit costs, and reorder points.</p><div class="panel"><h2>Inventory records</h2><p>Loading inventory…</p></div></section>
  <section class="section" id="analytics"><div class="eyebrow">Finances</div><h1>Revenue Analytics</h1><p class="intro">Revenue trends and service performance.</p><div class="panel"><h2>Revenue Analytics module</h2><p>Loading production records…</p></div></section>
  <section class="section" id="company-finances"><div class="eyebrow">Finances</div><h1>Company Finances</h1><p class="intro">Company cash position, income, and business expenses.</p><div class="panel"><h2>Eastern Bank connection</h2><div class="bank"><div class="bank-top"><strong>BB Services LLC · Business Checking</strong><span class="pill">Not connected yet</span></div><div class="bank-grid"><div class="bank-metric"><span>Bank available balance</span><strong>Awaiting connection</strong></div><div class="bank-metric"><span>Pending bank activity</span><strong>Awaiting connection</strong></div><div class="bank-metric"><span>Net company cash</span><strong>Awaiting setup</strong></div></div><p class="note">The secure bank-link feature will be added after the business account is open and the connection provider is configured. Your bank login password will not be stored in this portal. Bank balance and net company cash will be shown as separate figures.</p></div></div></section>
  <section class="section" id="tax-draw"><div class="eyebrow">Finances</div><h1>Tax &amp; Owner Draw</h1><p class="intro">Tax reserves, retained earnings, and owner distributions.</p><div class="panel"><h2>Tax &amp; Owner Draw module</h2><p>Loading production records…</p></div></section>
@@ -129,6 +131,7 @@ loadFigures();
 <script src="admin-portal-modules.js?v=3"></script>
 
 <script src="admin-portal-operations.js?v=7"></script>
+<script src="admin-inventory.js?v=20261130-1"></script>
 <script src="admin-portal-finances.js?v=4"></script>
 <script>
 window.addEventListener("load",function(){
