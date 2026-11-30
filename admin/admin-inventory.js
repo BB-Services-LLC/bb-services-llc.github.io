@@ -19,7 +19,21 @@ function init(){
  }
  async function remove(id){const x=data.find(a=>a.id===id);if(!x||!confirm('Delete "'+x.item_name+'" from inventory? This cannot be undone.'))return;const r=await db.from("inventory_items").delete().eq("id",id);if(r.error){status.textContent="Could not delete: "+r.error.message;return;}await load();}
  $("bbInvAdd").onclick=()=>form(null);search.oninput=render;
- db.auth.getSession().then(({data:s,error})=>{if(error||!s.session){status.textContent="Sign in with an active Super Admin account.";return;}db.from("admin_profiles").select("role,is_active").eq("user_id",s.session.user.id).maybeSingle().then(({data:p,error:e})=>{if(e||!p?.is_active||p.role!=="super_admin"){status.textContent="Inventory Manager is restricted to active Super Admin accounts.";const nav=document.querySelector('.nav[data-target="inventory"]');if(nav)nav.hidden=true;return;}load();});});
+
+ (async()=>{try{
+ status.textContent="Checking Super Admin access…";
+ const sessionResult=await db.auth.getSession();
+ if(sessionResult.error)throw sessionResult.error;
+ if(!sessionResult.data.session){status.textContent="No active login session. Sign out and sign back in.";return;}
+ const profileResult=await db.from("admin_profiles").select("role,is_active").eq("user_id",sessionResult.data.session.user.id).maybeSingle();
+ if(profileResult.error)throw profileResult.error;
+ const profile=profileResult.data;
+ if(!profile||!profile.is_active||profile.role!=="super_admin"){
+  status.textContent="Inventory Manager is restricted to active Super Admin accounts.";
+  const nav=document.querySelector('.nav[data-target="inventory"]');if(nav)nav.hidden=true;return;
+ }
+ await load();
+ }catch(error){console.error("Inventory Manager startup failed:",error);status.textContent="Inventory could not load: "+(error?.message||String(error));}})();
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+try{init();}catch(error){console.error("Inventory Manager initialization failed:",error);const status=document.getElementById("bbInvStatus");if(status)status.textContent="Inventory could not start: "+(error?.message||String(error));}
 })();
