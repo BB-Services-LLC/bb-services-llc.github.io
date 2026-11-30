@@ -9,8 +9,8 @@
 <div class="box"><div class="spinner" id="spinner"></div><h1>BB SERVICES Admin</h1><div class="muted" id="status">Opening your secure admin portal...</div><div class="error" id="error"></div><a class="btn" id="login" href="admin-login.html" style="display:none">Return to Admin Login</a></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL='https://roywoofgypiyoobdcrwx.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='sb_publishable_5SKEbO1wFS4LVZ6IcpWfnA_UQffaKX_';
+const SUPABASE_URL='https://xwgjoattpcrmetwqlywp.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_ON4Jr1RFoEJoWta7d6ItEQ_gxI3o3il';
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const status=document.getElementById('status'),errorBox=document.getElementById('error'),spinner=document.getElementById('spinner'),login=document.getElementById('login');
 function fail(message){spinner.style.display='none';status.textContent='Unable to open admin portal.';errorBox.textContent=message||'Please sign in again.';errorBox.style.display='block';login.style.display='inline-block'}
