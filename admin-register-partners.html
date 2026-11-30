@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BB SERVICES | Partner Account Registration</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px;display:flex;align-items:center;justify-content:center;background:#f3f5f8;color:#17202a;font-family:Arial,Helvetica,sans-serif}
+.box{width:min(520px,100%);background:#fff;border:1px solid #e2e7ed;border-radius:14px;padding:28px;box-shadow:0 12px 35px rgba(15,23,42,.08)}
+h1{margin:0 0 6px;font-size:24px}
+.sub{color:#64748b;font-size:13px;margin-bottom:22px}
+.notice{padding:12px;border-radius:8px;background:#f8fafc;border:1px solid #e2e7ed;color:#475569;font-size:12px;line-height:1.5;margin:16px 0}
+.account{border:1px solid #e2e7ed;border-radius:10px;padding:15px;margin:12px 0}
+.account h2{font-size:16px;margin:0 0 5px}
+.email{font-size:13px;color:#64748b;margin-bottom:12px;overflow-wrap:anywhere}
+button{width:100%;border:0;border-radius:8px;padding:12px;background:#111827;color:#fff;font-weight:700;cursor:pointer}
+button:disabled{background:#9ca3af;cursor:not-allowed}
+.secondary{background:#475569;margin-top:12px}
+.status{display:none;margin-top:14px;padding:11px;border-radius:8px;font-size:13px;line-height:1.45}
+.status.show{display:block}
+.error{background:#fef2f2;color:#991b1b}
+.success{background:#ecfdf5;color:#166534}
+.warning{background:#fff7ed;color:#9a3412}
+.small{font-size:11px;color:#64748b;line-height:1.5;margin-top:16px}
+</style>
+</head>
+<body>
+<main class="box">
+<h1>BB SERVICES</h1>
+<div class="sub">Super Admin · Partner Account Registration</div>
+<p id="welcome">Checking your secure admin session…</p>
+<div class="notice"><b>Before registering:</b> This page creates the selected Auth account and assigns the Super Admin role. It does not set a password or send an email. Only proceed for the intended partner. If the email already exists in Supabase Auth, registration will stop and require a manual review.</div>
+<section class="account">
+<h2>Alex</h2>
+<div class="email">agaudettesr33@icloud.com</div>
+<button id="alexBtn" disabled>Register Alex</button>
+</section>
+<section class="account">
+<h2>Shawn</h2>
+<div class="email">shawn12582@gmail.com</div>
+<button id="shawnBtn" disabled>Register Shawn</button>
+</section>
+<div id="status" class="status"></div>
+<button id="logoutBtn" class="secondary" type="button" disabled>Sign Out</button>
+<div class="small">This page uses your signed-in Supabase session. No secret or service-role key is stored in this page.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://xwgjoattpcrmetwqlywp.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ON4Jr1RFoEJoWta7d6ItEQ_gxI3o3il";
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+const welcome = document.getElementById("welcome");
+const statusBox = document.getElementById("status");
+const alexBtn = document.getElementById("alexBtn");
+const shawnBtn = document.getElementById("shawnBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+
+function showStatus(message, type) {
+  statusBox.textContent = message;
+  statusBox.className = "status show " + type;
+}
+
+async function registerPartner(email, button) {
+  button.disabled = true;
+  alexBtn.disabled = true;
+  shawnBtn.disabled = true;
+  showStatus("Registering account… Please wait. No email will be sent.", "warning");
+
+  const { data, error } = await supabaseClient.functions.invoke("register-super-admin", {
+    body: { email }
+  });
+
+  if (error) {
+    let detail = error.message || "The registration request failed.";
+    if (error.context && typeof error.context.json === "function") {
+      try {
+        const responseBody = await error.context.json();
+        if (responseBody && responseBody.error) detail = responseBody.error;
+      } catch (_) {}
+    }
+    showStatus(detail + " No password setup email was sent.", "error");
+    alexBtn.disabled = false;
+    shawnBtn.disabled = false;
+    return;
+  }
+
+  if (!data || data.success !== true) {
+    showStatus((data && data.error) || "The function did not confirm registration. Check Supabase before retrying.", "error");
+    alexBtn.disabled = false;
+    shawnBtn.disabled = false;
+    return;
+  }
+
+  showStatus(
+    data.display_name + " was registered as " + data.role +
+    ". Password set: No. Email sent: No.",
+    "success"
+  );
+  button.textContent = data.display_name + " Registered";
+  button.disabled = true;
+  if (button === alexBtn) shawnBtn.disabled = false;
+  if (button === shawnBtn) alexBtn.disabled = false;
+}
+
+async function initialize() {
+  const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+  if (sessionError || !sessionData.session) {
+    welcome.textContent = "You are not signed in. Sign in with your existing David Roy Super Admin account first.";
+    showStatus("No active login session was found. Open the admin login page and sign in.", "error");
+    return;
+  }
+
+  const user = sessionData.session.user;
+  const { data: profile, error: profileError } = await supabaseClient
+    .from("admin_profiles")
+    .select("display_name, role, is_active")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (profileError || !profile || profile.role !== "super_admin" || profile.is_active !== true) {
+    welcome.textContent = "Your account does not have active Super Admin access.";
+    showStatus("Registration is restricted to an active Super Admin account.", "error");
+    return;
+  }
+
+  welcome.textContent = "Signed in as " + (profile.display_name || user.email) + ".";
+  alexBtn.disabled = false;
+  shawnBtn.disabled = false;
+  logoutBtn.disabled = false;
+}
+
+alexBtn.addEventListener("click", () => registerPartner("agaudettesr33@icloud.com", alexBtn));
+shawnBtn.addEventListener("click", () => registerPartner("shawn12582@gmail.com", shawnBtn));
+logoutBtn.addEventListener("click", async () => {
+  await supabaseClient.auth.signOut();
+  window.location.replace("admin-login.html");
+});
+
+initialize();
+</script>
+</body>
+</html>
