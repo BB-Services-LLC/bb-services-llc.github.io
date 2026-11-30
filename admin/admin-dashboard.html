@@ -58,13 +58,6 @@ h1{font-size:27px;margin:6px 0 8px}.intro{color:var(--muted);font-size:13px;marg
  <button class="nav" data-target="analytics">Revenue Analytics</button>
  <button class="nav" data-target="company-finances">Company Finances</button>
  <button class="nav" data-target="tax-draw">Tax &amp; Owner Draw</button>
- <button class="nav" data-target="optimization">Business Optimization</button>
- <div class="group">Administration</div>
- <button class="nav" data-target="communications">Communications</button>
- <button class="nav" data-target="policies">Policies</button>
- <button class="nav" data-target="accessibility">Admin Accessibility</button>
- <button class="nav" data-target="security">Security &amp; Activity</button>
- <button class="nav" data-target="settings">Business Settings</button>
 </aside>
 <main>
  <section class="section active" id="dashboard">
@@ -87,12 +80,6 @@ h1{font-size:27px;margin:6px 0 8px}.intro{color:var(--muted);font-size:13px;marg
  <section class="section" id="analytics"><div class="eyebrow">Finances</div><h1>Revenue Analytics</h1><p class="intro">Revenue trends and service performance.</p><div class="panel"><h2>Revenue Analytics module</h2><p>Loading production records…</p></div></section>
  <section class="section" id="company-finances"><div class="eyebrow">Finances</div><h1>Company Finances</h1><p class="intro">Company cash position, income, and business expenses.</p><div class="panel"><h2>Eastern Bank connection</h2><div class="bank"><div class="bank-top"><strong>BB Services LLC · Business Checking</strong><span class="pill">Not connected yet</span></div><div class="bank-grid"><div class="bank-metric"><span>Bank available balance</span><strong>Awaiting connection</strong></div><div class="bank-metric"><span>Pending bank activity</span><strong>Awaiting connection</strong></div><div class="bank-metric"><span>Net company cash</span><strong>Awaiting setup</strong></div></div><p class="note">The secure bank-link feature will be added after the business account is open and the connection provider is configured. Your bank login password will not be stored in this portal. Bank balance and net company cash will be shown as separate figures.</p></div></div></section>
  <section class="section" id="tax-draw"><div class="eyebrow">Finances</div><h1>Tax &amp; Owner Draw</h1><p class="intro">Tax reserves, retained earnings, and owner distributions.</p><div class="panel"><h2>Tax &amp; Owner Draw module</h2><p>Loading production records…</p></div></section>
- <section class="section" id="optimization"><div class="eyebrow">Finances</div><h1>Business Optimization</h1><p class="intro">Business performance and operating improvements.</p><div class="panel"><h2>Business Optimization module</h2><p>Loading production records…</p></div></section>
- <section class="section" id="communications"><div class="eyebrow">Administration</div><h1>Communications</h1><p class="intro">Customer and internal business communications.</p><div class="panel"><h2>Communications module</h2><p>Loading production records…</p></div></section>
- <section class="section" id="policies"><div class="eyebrow">Administration</div><h1>Policies</h1><p class="intro">Company policies and customer terms.</p><div class="panel"><h2>Policies module</h2><p>Loading production records…</p></div></section>
- <section class="section" id="accessibility"><div class="eyebrow">Administration</div><h1>Admin Accessibility</h1><p class="intro">Administrative access and role settings.</p><div class="panel"><h2>Admin Accessibility module</h2><p>Loading production records…</p></div></section>
- <section class="section" id="security"><div class="eyebrow">Administration</div><h1>Security &amp; Activity</h1><p class="intro">Administrative sign-ins and recorded activity.</p><div class="panel"><h2>Security &amp; Activity module</h2><p>Loading production records…</p></div></section>
- <section class="section" id="settings"><div class="eyebrow">Administration</div><h1>Business Settings</h1><p class="intro">Company-wide administrative settings.</p><div class="panel"><h2>Business Settings module</h2><p>Loading production records…</p></div></section>
 </main>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -143,10 +130,9 @@ loadFigures();
 
 <script src="admin-portal-operations.js?v=7"></script>
 <script src="admin-portal-finances.js?v=4"></script>
-<script src="admin-portal-administration.js?v=6"></script>
 <script>
 window.addEventListener("load",function(){
- const labels={bookings:"Bookings",payments:"Payments",schedule:"Schedule",waitlist:"Wait List",customers:"Customers",employees:"Employee Records",fleet:"Fleet & Equipment",analytics:"Revenue Analytics", "tax-draw":"Tax & Owner Draw",optimization:"Business Optimization",communications:"Communications",policies:"Policies",accessibility:"Admin Accessibility",security:"Security & Activity",settings:"Business Settings"};
+ const labels={bookings:"Bookings",payments:"Payments",schedule:"Schedule",waitlist:"Wait List",customers:"Customers",employees:"Employee Records",fleet:"Fleet & Equipment",analytics:"Revenue Analytics", "tax-draw":"Tax & Owner Draw",};
  Object.keys(labels).forEach(function(id){const section=document.getElementById(id),panel=section&&section.querySelector(".panel");if(panel&&panel.textContent.includes("Loading production records…")){const adminScriptMissing=id==="accessibility"&&!window.BBAdministrationScriptStarted;panel.innerHTML="<h2>"+labels[id]+"</h2><p class=\"bb-status\">"+(adminScriptMissing?"The administration script did not start in this browser. The page may have received an outdated or failed script response. Refresh once; if this remains, open the browser Console and share the first red error.":"This module did not finish initializing. Refresh the portal; if it remains here, report this section name so its startup error can be traced.")+"</p>";}});
 });
 </script>
