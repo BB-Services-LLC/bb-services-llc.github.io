@@ -124,6 +124,7 @@ main{padding:18px}
 <div class="group">Assets</div>
 
 <button onclick="show('fleet',this)">Fleet & Equipment</button>
+<button onclick="show('inventory',this)">Inventory Manager</button>
 
 <div class="group">Finances</div>
 
@@ -800,6 +801,8 @@ Audit history will populate after secure authentication is implemented.
 <div class="panel"><div class="head"><h2>Owner & Manager Communication Policy</h2></div><div class="body"><div class="notice"><b>Policy:</b> Routine manager contact begins after 12:00 PM. A genuine emergency may be escalated before 12:00 PM. Managers may make no more than two owner phone-call attempts; if there is no answer, follow the emergency escalation procedure. Employees may not be given the owner's personal phone number without authorization.</div><div class="form"><div class="field"><label>Routine Manager Contact Start</label><input id="bs_manager_start" type="time" value="12:00"></div><div class="field"><label>Maximum Owner Call Attempts</label><input id="bs_call_attempts" type="number" min="1" max="10" value="2"></div><div class="field full"><label>Emergency Escalation Rule</label><textarea id="bs_emergency_rule">For a genuine emergency, a manager may contact the owner before the routine contact time. Make no more than two owner call attempts. If the owner does not answer, follow the applicable emergency escalation procedure. For immediate threats to life, safety, fire, or police response, contact the appropriate emergency service first.</textarea></div><div class="field full"><label>Owner Personal Number Policy</label><textarea id="bs_owner_number_policy">The owner's personal phone number is confidential. Managers and employees may not share, distribute, post, or provide it to employees, customers, vendors, or other third parties without authorization.</textarea></div></div></div></div>
 <div class="panel"><div class="head"><h2>Admin & Security Settings</h2></div><div class="body"><div class="form"><div class="field"><label>Admin / Owner Email</label><input id="bs_admin_email" type="email" placeholder="Enter admin email"></div><div class="field"><label>Public Business Address</label><select id="bs_public_address"><option value="private">Keep private</option><option value="public">Allow customer-facing use</option></select></div></div></div></div>
 <div class="actions"><button class="btn" onclick="saveBusinessSettings()">Save Business Settings</button></div></section>
+
+<section id="inventory" class="section"></section>
 
 </main>
 </div>
