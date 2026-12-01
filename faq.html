@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}:root{--red:#c62828;--ink:#111827;--muted:#475569;--line:#e2e8f0}
 body{font-family:Arial,Helvetica,sans-serif;background:#f6f8fb;color:#17202a;line-height:1.6}a{text-decoration:none;color:inherit}
-header{background:#111827;color:#fff}.nav{max-width:1200px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-size:24px;font-weight:900;letter-spacing:3px}.brand small{display:block;font-size:9px;color:#aeb9c8}.navlinks{display:flex;gap:18px;flex-wrap:wrap}.navlinks a{font-size:13px;font-weight:700}.wrap{max-width:1000px;margin:auto;padding:70px 24px}.eyebrow{color:var(--red);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.wrap h1{font-size:42px;margin:8px 0 12px}.intro{color:var(--muted);max-width:720px;margin-bottom:30px}.faq{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:20px}.faq h2{font-size:17px;margin-bottom:7px}.faq p{color:var(--muted);font-size:14px}.faq a{color:var(--red);font-weight:800}.back{display:inline-block;color:var(--red);font-weight:800;margin-top:20px}footer{background:#fff;border-top:1px solid #dfe5ec;margin-top:50px}.foot{max-width:1200px;margin:auto;padding:30px 24px}.links{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}.links a{color:var(--red);font-size:12px;font-weight:800;padding:5px 0}.legal{border-top:1px solid #e2e8f0;margin-top:20px;padding-top:15px;color:#7f8ea3;font-size:11px}@media(max-width:650px){.links{grid-template-columns:1fr 1fr}}
+header{background:#111827;color:#fff}.nav{max-width:1200px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-size:24px;font-weight:900;letter-spacing:3px}.brand small{display:block;font-size:9px;color:#aeb9c8}.navlinks{display:flex;gap:18px;flex-wrap:wrap}.navlinks a{font-size:13px;font-weight:700}.wrap{max-width:1000px;margin:auto;padding:70px 24px}.eyebrow{color:var(--red);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.wrap h1{font-size:42px;margin:8px 0 12px}.intro{color:var(--muted);max-width:720px;margin-bottom:30px}.faq{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:20px}.faq h2{font-size:17px;margin-bottom:7px}.faq p{color:var(--muted);font-size:14px}.faq a{color:var(--red);font-weight:800}.faq-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}.faq-tabs a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--red);font-size:13px;font-weight:800}.category-heading{margin:30px 0 14px}.category-heading span{color:var(--red);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.category-heading h2{font-size:25px;margin-top:4px}.excluded-items{margin:12px 0 0 22px;color:var(--muted);font-size:14px}.excluded-items li{padding:3px 0 3px 3px}.back{display:inline-block;color:var(--red);font-weight:800;margin-top:20px}footer{background:#fff;border-top:1px solid #dfe5ec;margin-top:50px}.foot{max-width:1200px;margin:auto;padding:30px 24px}.links{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}.links a{color:var(--red);font-size:12px;font-weight:800;padding:5px 0}.legal{border-top:1px solid #e2e8f0;margin-top:20px;padding-top:15px;color:#7f8ea3;font-size:11px}@media(max-width:650px){.links{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -16,6 +16,33 @@ header{background:#111827;color:#fff}.nav{max-width:1200px;margin:auto;padding:1
 <div class="eyebrow">Customer Support</div>
 <h1>Frequently Asked Questions</h1>
 <p class="intro">Answers to common questions about BB SERVICES, available services, pricing, scheduling, payments, and customer support.</p>
+<div class="faq-tabs" aria-label="FAQ categories">
+<a href="#junk-removal-faq">Junk Removal Services</a>
+</div>
+<section id="junk-removal-faq" aria-labelledby="junk-removal-heading">
+<div class="category-heading"><span>Service-Specific FAQs</span><h2 id="junk-removal-heading">Junk Removal Services</h2></div>
+<div class="faq"><h2>What items will BB SERVICES not pick up?</h2>
+<p>For safety and handling reasons, BB SERVICES will not pick up or remove the following items:</p>
+<ul class="excluded-items">
+<li>Asbestos or suspected asbestos-containing materials</li>
+<li>Medical waste, blood or bodily-fluid contaminated materials, needles, syringes, and other sharps</li>
+<li>Firearms, ammunition, explosives, fireworks, flares, or other ordnance</li>
+<li>Radioactive materials or devices</li>
+<li>Unknown, leaking, or unlabeled chemical containers</li>
+<li>Gasoline, diesel, kerosene, motor oil, antifreeze, solvents, and other hazardous liquids</li>
+<li>Pesticides, herbicides, pool chemicals, corrosive cleaners, and other hazardous chemicals</li>
+<li>Propane tanks, fuel cylinders, and unidentified compressed-gas cylinders</li>
+<li>Mercury, liquid mercury, and mercury-containing devices</li>
+<li>Loose lithium-ion, rechargeable, lead-acid, or damaged batteries</li>
+<li>Tires of any type or size</li>
+<li>Construction materials and construction or demolition debris, including lumber, drywall, roofing, insulation, and masonry materials</li>
+<li>Concrete, brick, asphalt, stone, and other masonry or aggregate materials</li>
+<li>Dirt, soil, sand, gravel, rocks, and fill materials</li>
+<li>Heavy debris, oversized loads, and unusually dense or excessively heavy materials</li>
+</ul>
+</div>
+</section>
+
 <div class="faq"><h2>What is BB SERVICES?</h2><p>BB SERVICES is a multi-service company built around a simple idea: <strong>one company, multiple services, less hassle.</strong> We are building a convenient way for customers to access multiple types of services through one company.</p></div>
 <div class="faq"><h2>How do I get pricing?</h2><p>Browse our <a href="all-services.html">services</a> and call BB Services at <a href="tel:+18572207228">(857) 220-7228</a>. We will discuss the work you need and provide pricing directly.</p></div>
 <div class="faq"><h2>Is my service request a confirmed appointment?</h2><p><strong>No. BB Services does not accept online bookings. Call us to discuss pricing and scheduling.</strong> BB must review the request, confirm the service details, date, and location, and complete the required confirmation process. Payment instructions will be provided with the invoice after the service has been completed.</p></div>
