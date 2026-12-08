@@ -10,7 +10,7 @@
     '<div class="bb-module-head"><div><h2>Stripe invoices</h2><p>Create and email customer invoices through your live Stripe account. Customers can pay from the invoice email or your website’s Pay My Bill page.</p></div><div class="bb-actions"><button class="bb-primary" id="bbStripeCreate">+ Create invoice</button><button class="bb-small" id="bbStripeRefresh">Sync Stripe</button></div></div>'+
     '<div class="bb-metric-grid"><div class="bb-metric"><span>Stripe available balance</span><strong id="bbStripeAvailable">—</strong></div><div class="bb-metric"><span>Stripe pending balance</span><strong id="bbStripePending">—</strong></div><div class="bb-metric"><span>Invoices in portal</span><strong id="bbStripeInvoiceCount">—</strong></div></div>'+
     '<div class="bb-status" id="bbStripeStatus">Loading Stripe invoices…</div>'+
-    '<div class="bb-table-wrap"><table class="bb-table"><thead><tr><th>Invoice #</th><th>Customer</th><th>Job</th><th>Total</th><th>Paid</th><th>Status</th><th>Stripe</th></tr></thead><tbody id="bbStripeRows"></tbody></table></div>'+
+    '<div class="bb-table-wrap"><table class="bb-table"><thead><tr><th>Invoice #</th><th>Customer</th><th>Job</th><th>Total</th><th>Paid</th><th>Status</th><th>Stripe</th><th>Actions</th></tr></thead><tbody id="bbStripeRows"></tbody></table></div>'+
     '<div id="bbStripeModal"></div>'+
     '<p class="bb-note">Stripe balances are funds held in Stripe, not your Eastern Bank balance. Use Sync Stripe to refresh invoice/payment status and record confirmed Stripe payments in the portal. Stripe processing fees may be deducted from payouts.</p>';
   const status = document.getElementById("bbStripeStatus");
@@ -58,8 +58,10 @@
       const j = jobById[inv.job_id] || {};
       const customer = [c.first_name,c.last_name].filter(Boolean).join(" ") || c.email || "—";
       const link = inv.hosted_invoice_url ? '<a href="'+esc(inv.hosted_invoice_url)+'" target="_blank" rel="noopener">Open invoice</a>' : "—";
-      return '<tr><td>'+esc(inv.invoice_number || "Draft")+'</td><td>'+esc(customer)+'</td><td>'+esc(j.job_number || j.title || "—")+'</td><td>'+money(inv.total_amount)+'</td><td>'+money(inv.amount_paid)+'</td><td>'+pill(inv.status)+'</td><td>'+link+'</td></tr>';
-    }).join("") || '<tr><td colspan="7">No invoices have been created yet.</td></tr>';
+      const removable = !["paid","void"].includes(String(inv.status || "").toLowerCase()) && Number(inv.amount_paid || 0) <= 0;
+      const action = removable ? '<button type="button" class="bb-small bbStripeRemove" data-invoice-id="'+esc(inv.id)+'">Remove Invoice</button>' : (String(inv.status || "").toLowerCase() === "void" ? '<span class="bb-note">Removed</span>' : "—");
+      return '<tr><td>'+esc(inv.invoice_number || "Draft")+'</td><td>'+esc(customer)+'</td><td>'+esc(j.job_number || j.title || "—")+'</td><td>'+money(inv.total_amount)+'</td><td>'+money(inv.amount_paid)+'</td><td>'+pill(inv.status)+'</td><td>'+link+'</td><td>'+action+'</td></tr>';
+    }).join("") || '<tr><td colspan="8">No invoices have been created yet.</td></tr>';
     status.textContent = invoices.length + " invoice record(s) · Last refreshed " + new Date().toLocaleString();
   }
 
@@ -121,6 +123,26 @@
       }
     };
   }
+
+  rowsEl.addEventListener("click", async event => {
+    const button = event.target.closest(".bbStripeRemove");
+    if (!button) return;
+    const invoice = invoices.find(item => item.id === button.dataset.invoiceId);
+    if (!invoice) return;
+    const number = invoice.invoice_number || "this invoice";
+    const confirmed = window.confirm("Remove " + number + "? This will void the unpaid Stripe invoice so the customer can no longer pay it. The record will remain in the admin portal marked Voided for bookkeeping.");
+    if (!confirmed) return;
+    button.disabled = true;
+    status.textContent = "Voiding " + number + " in Stripe…";
+    try {
+      await callStripe({action:"remove_invoice",invoice_id:invoice.id});
+      await load();
+      status.textContent = number + " was voided and marked as removed.";
+    } catch (error) {
+      status.textContent = "Could not remove invoice: " + (error.message || "Unknown error");
+      button.disabled = false;
+    }
+  });
 
   document.getElementById("bbStripeCreate").onclick = openCreate;
   document.getElementById("bbStripeRefresh").onclick = async ()=>{
