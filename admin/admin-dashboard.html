@@ -66,6 +66,7 @@ h1{font-size:27px;margin:6px 0 8px}.intro{color:var(--muted);font-size:13px;marg
  <div class="group">Operations</div>
  <button class="nav active" data-target="dashboard">Dashboard</button>
  <button class="nav" data-target="bookings">Bookings</button>
+ <button class="nav" data-target="invoices">Invoices · Stripe</button>
  <button class="nav" data-target="payments">Payments</button>
  <button class="nav" data-target="schedule">Schedule</button>
  <button class="nav" data-target="waitlist">Wait List</button>
@@ -96,6 +97,7 @@ h1{font-size:27px;margin:6px 0 8px}.intro{color:var(--muted);font-size:13px;marg
   </div>
   <div class="panel"><div class="section-head"><h2>Dashboard Status</h2><button class="refresh" id="refreshBtn" type="button">Refresh figures</button></div><p id="dashboardMessage">Loading your business figures…</p><div class="status" id="lastUpdated"></div></div>
  </section>
+ <section class="section" id="invoices"><div class="eyebrow">Operations</div><h1>Invoices</h1><p class="intro">Create customer invoices through Stripe and track payment status.</p><div class="panel"><h2>Stripe invoice management</h2><p>Loading Stripe invoice tools…</p></div></section>
  <section class="section" id="bookings"><div class="eyebrow">Operations</div><h1>Bookings</h1><p class="intro">Customer booking requests and job intake.</p><div class="panel"><h2>Bookings module</h2><p>Loading production records…</p></div></section>
  <section class="section" id="payments"><div class="eyebrow">Operations</div><h1>Payments</h1><p class="intro">Customer payments and invoice balances.</p><div class="panel"><h2>Payments module</h2><p>Loading production records…</p></div></section>
  <section class="section" id="schedule"><div class="eyebrow">Operations</div><h1>Schedule</h1><p class="intro">Upcoming jobs and crew scheduling.</p><div class="panel"><h2>Schedule module</h2><p>Loading production records…</p></div></section>
@@ -320,6 +322,7 @@ loadFigures();
 <script src="admin-employee-management.js?v=20261130-1"></script>
 
 <script src="admin-portal-operations.js?v=7"></script>
+<script src="admin-portal-stripe.js?v=1"></script>
 <script src="admin-inventory.js?v=20261130-2"></script>
 <script src="admin-portal-finances.js?v=4"></script>
 <script>
