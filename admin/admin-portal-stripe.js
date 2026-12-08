@@ -65,34 +65,40 @@
 
   function openCreate() {
     const availableJobs = jobs.filter(j=>j.customer_id && !invoices.some(i=>i.job_id===j.id));
-    const options = availableJobs.map(j=>{
+    const customerOptions = customers.map(c=>{
+      const name = [c.first_name,c.last_name].filter(Boolean).join(" ");
+      return '<option value="'+esc(c.id)+'">'+esc(name || "Customer")+" · "+esc(c.email || "No email")+'</option>';
+    }).join("");
+    const jobOptions = availableJobs.map(j=>{
       const c = customers.find(x=>x.id===j.customer_id) || {};
       const name = [c.first_name,c.last_name].filter(Boolean).join(" ") || c.email || "Customer";
       return '<option value="'+esc(j.id)+'">'+esc((j.job_number || j.title || "Job")+" · "+name)+'</option>';
     }).join("");
     modalHost.innerHTML = '<div class="bb-modal-backdrop"><div class="bb-modal"><div class="bb-module-head"><h2>Create Stripe invoice</h2><button class="bb-small" type="button" id="bbStripeClose">Close</button></div>'+
-      '<p style="font-size:12px;color:#64748b;margin:8px 0 14px">Choose a customer job and confirm the amount. Stripe will create the invoice, generate its payment page, and email it to the customer. The customer can also use Pay My Bill on your website.</p>'+
+      '<p style="font-size:12px;color:#64748b;margin:8px 0 14px">Choose a customer and optionally link a job. Stripe will create the invoice, generate its payment page, and email it to the customer. The customer can also use Pay My Bill on your website.</p>'+
       '<form id="bbStripeForm"><div class="bb-form-grid">'+
-      '<label class="bb-field"><span>Job / customer *</span><select name="job_id" required><option value="">Choose a job…</option>'+options+'</select></label>'+
+      '<label class="bb-field"><span>Customer *</span><select name="customer_id" required><option value="">Choose a customer…</option>'+customerOptions+'</select></label>'+
+      '<label class="bb-field"><span>Related job (optional)</span><select name="job_id"><option value="">No job link — standalone invoice</option>'+jobOptions+'</select></label>'+
       '<label class="bb-field"><span>Invoice amount ($) *</span><input name="amount" type="number" min="0.01" max="100000" step="0.01" required></label>'+
       '<label class="bb-field" style="grid-column:1/-1"><span>Invoice description</span><textarea name="description" rows="3" placeholder="Describe the completed service"></textarea></label>'+
-      '</div><p class="bb-note">Invoices are sent in live mode. Verify the customer email and amount before submitting. The portal currently creates one invoice per job.</p>'+
+      '</div><p class="bb-note">Invoices are sent in live mode. Verify the customer email and amount before submitting. A job can have one linked invoice; standalone invoices can be created without a job.</p>'+
       '<div class="bb-modal-actions"><button type="button" class="bb-small" id="bbStripeCancel">Cancel</button><button class="bb-primary" id="bbStripeSubmit">Create &amp; email invoice</button></div><div class="bb-form-message" id="bbStripeFormMessage"></div></form></div></div>';
     document.getElementById("bbStripeClose").onclick = ()=>modalHost.innerHTML="";
     document.getElementById("bbStripeCancel").onclick = ()=>modalHost.innerHTML="";
     const form = document.getElementById("bbStripeForm");
+    const customerSelect = form.elements.customer_id;
     const jobSelect = form.elements.job_id;
     const amountInput = form.elements.amount;
     const descInput = form.elements.description;
     jobSelect.addEventListener("change",()=>{
       const j = jobs.find(x=>x.id===jobSelect.value);
       if (!j) return;
-      const c = customers.find(x=>x.id===j.customer_id) || {};
+      customerSelect.value = j.customer_id || "";
       amountInput.value = j.final_amount != null ? j.final_amount : (j.quoted_amount != null ? j.quoted_amount : "");
-      descInput.value = j.title || j.description || (c.first_name ? "BB Services LLC service for "+c.first_name : "");
+      descInput.value = j.title || j.description || "BB Services LLC service";
     });
-    if (!availableJobs.length) {
-      document.getElementById("bbStripeFormMessage").textContent = "There are no jobs available to invoice. Add a customer to a job and make sure that job does not already have an invoice.";
+    if (!customers.length) {
+      document.getElementById("bbStripeFormMessage").textContent = "Add a customer record before creating an invoice.";
       document.getElementById("bbStripeSubmit").disabled = true;
     }
     form.onsubmit = async e=>{
@@ -102,7 +108,7 @@
       button.disabled = true;
       message.textContent = "Creating invoice in Stripe and sending it to the customer…";
       try {
-        const result = await callStripe({job_id:jobSelect.value,amount:Number(amountInput.value),description:descInput.value.trim()});
+        const result = await callStripe({customer_id:customerSelect.value,job_id:jobSelect.value || null,amount:Number(amountInput.value),description:descInput.value.trim()});
         message.textContent = "Invoice "+(result.invoice_number || "")+" created and emailed. Refreshing invoice records…";
         await load();
         if (result.hosted_invoice_url) {
